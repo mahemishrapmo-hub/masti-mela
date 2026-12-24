@@ -1,0 +1,11 @@
+# Signing key and password, never commit
+*.jks
+*.keystore
+*.p12
+key.pass
+.env*
+
+node_modules/
+build/
+dist/
+__pycache__/

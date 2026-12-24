@@ -1,0 +1,1 @@
+<resources><color name="n">#FF140A38</color><style name="T" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/n</item><item name="android:colorPrimary">@color/n</item><item name="android:colorPrimaryDark">@color/n</item><item name="android:colorAccent">#FFE0246E</item></style></resources>

@@ -1,0 +1,1 @@
+{"name":"masti-mela-3d","private":true,"scripts":{"bundle":"esbuild src3d/main.js --bundle --minify --format=iife --target=chrome90 --outfile=web/mela3d.js"},"dependencies":{"three":"0.188.0"},"devDependencies":{"esbuild":"0.25.12"}}
