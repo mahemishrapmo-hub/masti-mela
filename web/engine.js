@@ -2,13 +2,16 @@
 (function (root) {
 'use strict';
 const C = typeof module !== 'undefined' && typeof require !== 'undefined' ? require('./themes.js') : root.MELA_CONTENT;
-const GAMES = ['beh', 'gap', 'chor', 'cha', 'han'], TALK = ['beh', 'cha']; // TALK games need real people
-const ROUNDS = { beh: [2, 3, 5], gap: [3, 5, 8], chor: [4, 6, 8], cha: [1, 2, 3], han: [3, 5, 8] };
+const KQ = typeof module !== 'undefined' && typeof require !== 'undefined' ? require('./kaun.js') : root.MELA_KAUN;
+const GAMES = ['beh', 'gap', 'chor', 'cha', 'han', 'hilo', 'kaun'], TALK = ['beh', 'cha', 'kaun']; // TALK games need real people
+const ROUNDS = { beh: [2, 3, 5], gap: [3, 5, 8], chor: [4, 6, 8], cha: [1, 2, 3], han: [3, 5, 8], hilo: [3, 5, 8], kaun: [5, 8, 12] };
 const THEMES = ['mela', ...Object.keys(C.WORDS).filter(k => C.WORDS[k].theme)];
 const topics = g => Object.keys(C.WORDS).filter(k => !C.WORDS[k].theme && (!C.WORDS[k].only || C.WORDS[k].only === g));
 const plain = w => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 const LIVES = 7;
-const PROTO = 2, MAXP = 8, MINP = 3;
+const HILO = { turn: 15, hold: 1.8, hit: 12 }; // seconds, the test tool can change them on the host
+const KAUN = { vote: 20, step: .6, hold: 10 }; // seconds to vote, between faces in the reveal, and to argue afterwards
+const PROTO = 5, MAXP = 8, MINP = 3;
 const cr = (typeof crypto !== 'undefined' && crypto.getRandomValues) ? crypto : null;
 function rnd(n) { // unbiased integer in [0,n)
   if (n <= 1) return 0;
@@ -27,9 +30,9 @@ class Room {
   /* opt: now() ms, send(cid,obj), used {q:[],w:[],i:[]}, saveUsed(used), botAv(i) */
   constructor(opt) {
     this.now = opt.now || (() => Date.now()); this.sendRaw = opt.send; this.botAv = opt.botAv || (() => ({}));
-    this.used = Object.assign({ q: [], w: [], i: [], c: [], h: [] }, opt.used || {}); this.saveUsed = opt.saveUsed || (() => {});
+    this.used = Object.assign({ q: [], w: [], i: [], c: [], h: [], k: [] }, opt.used || {}); this.saveUsed = opt.saveUsed || (() => {});
     this.P = []; this.conn = {}; this.phase = 'lobby'; this.game = null; this.g = null; this.n = 0; this.end = 0; this.dur = 0; this.jobs = [];
-    this.set = { game: 'beh', beh: { rounds: 3, twin: 0, cat: 'all' }, gap: { rounds: 5 }, chor: { rounds: 6 }, cha: { rounds: 1, cat: 'all' }, han: { rounds: 5, cat: 'all' }, theme: 'mela', cheeky: 0 };
+    this.set = { game: 'beh', beh: { rounds: 3, twin: 0, cat: 'all' }, gap: { rounds: 5 }, chor: { rounds: 6 }, cha: { rounds: 1, cat: 'all' }, han: { rounds: 5, cat: 'all' }, hilo: { rounds: 5 }, kaun: { rounds: 8, spicy: 0 }, theme: 'mela', cheeky: 0 };
     this.lastImp = null; this.seq = 0; this.paused = 0;
   }
   p(id) { return this.P.find(x => x.id === id); }
@@ -45,8 +48,10 @@ class Room {
     if (m.t === 'set') return p.host && this.phase === 'lobby' && this.setting(m);
     if (m.t === 'bot') { if (p.host && this.phase === 'lobby') { m.add ? this.addBot() : this.rmBot(m.id); } return; }
     if (m.t === 'start') { if (p.host && (this.phase === 'lobby' || this.phase === 'results')) this.start(m.game); return; }
+    if (m.t === 'pause') { if (p.host) this.pause(!!m.v); return; }
+    if (m.t === 'again') { if (p.host && this.g) this.start(this.game); return; }
     if (m.t === 'lobby') { if (p.host) this.toLobby(); return; }
-    if (m.t === 'skip') { if (p.host && this.phase !== 'lobby' && this.phase !== 'results') this.timeUp(); return; }
+    if (m.t === 'skip') { if (p.host && this.phase !== 'lobby' && this.phase !== 'results' && !this.paused) this.timeUp(); return; }
     if (m.t === 'act') return this.act(p, m);
   }
   av(a) { const o = {}; let i = 0; for (const k of Object.keys(a)) { if (i++ > 16) break; const v = a[k]; if (/^[a-z]{1,8}$/.test(k) && Number.isInteger(v) && v >= 0 && v < 64) o[k] = v; } return o; }
@@ -75,6 +80,7 @@ class Room {
     if (GAMES.includes(m.game)) this.set.game = m.game;
     if (m.k === 'rounds' && ROUNDS[this.set.game].includes(m.v)) this.set[this.set.game].rounds = m.v;
     if (m.k === 'twin') this.set.beh.twin = m.v ? 1 : 0;
+    if (m.k === 'spicy') this.set.kaun.spicy = m.v ? 1 : 0;
     if (m.k === 'cat' && this.set[this.set.game].cat && (m.v === 'all' || topics(this.set.game).includes(m.v))) this.set[this.set.game].cat = m.v;
     if (m.k === 'cheeky') { this.set.cheeky = m.v ? 1 : 0; if (!m.v && (C.WORDS[this.set.theme] || {}).cheeky) this.set.theme = 'mela'; }
     if (m.k === 'theme' && THEMES.includes(m.v) && (m.v === 'mela' || !C.WORDS[m.v].cheeky || this.set.cheeky)) this.set.theme = m.v;
@@ -90,7 +96,7 @@ class Room {
   all(o) { for (const c in this.conn) this.sendRaw(+c, o); }
   push() { this.n++; for (const c in this.conn) this.sendRaw(+c, this.view(this.conn[c])); }
   view(pid) {
-    const v = { t: 'v', n: this.n, you: pid, host: this.hostId(), ph: this.phase, key: this.key || 'lobby', left: this.end ? Math.max(0, this.end - this.now()) : 0, dur: this.dur, set: this.set, game: this.game,
+    const v = { t: 'v', n: this.n, you: pid, host: this.hostId(), ph: this.phase, key: this.key || 'lobby', left: this.end ? Math.max(0, this.end - (this.paused || this.now())) : 0, paused: this.paused ? 1 : 0, dur: this.dur, set: this.set, game: this.game,
       ps: this.P.map(p => ({ id: p.id, name: p.name, av: p.av, lad: p.lad, on: p.on, bot: !!p.bot, wins: p.wins })) };
     if (this.g) { v.play = this.g.ids.includes(pid); v.ids = this.g.ids; v.g = this['v_' + this.game](pid, v.play); }
     return v;
@@ -98,8 +104,14 @@ class Room {
 
   /* ---- phase machinery ---- */
   go(phase, ms, tag) { this.phase = phase; this.dur = ms || 0; this.end = ms ? this.now() + ms : 0; this.key = phase + ':' + (++this.seq) + ':' + (tag || ''); this.jobs = []; this.done = {}; this.entered = this.now(); if (this.g) this.bots(); this.push(); }
+  /** Freezes the clock and the practice players. paused holds the moment it stopped. */
+  pause(on) {
+    if (on === !!this.paused || (on && (!this.g || this.phase === 'results'))) return; const t = this.now();
+    if (on) this.paused = t || 1; else { const d = t - this.paused; this.paused = 0; if (this.end) this.end += d; this.entered += d; this.jobs.forEach(j => j.at += d); this.check(); }
+    this.push();
+  }
   tick() {
-    const t = this.now();
+    const t = this.now(); if (this.paused) return;
     if (this.jobs.length) { const due = this.jobs.filter(j => j.at <= t); if (due.length) { this.jobs = this.jobs.filter(j => j.at > t); due.forEach(j => j.fn()); } }
     if (this.end && t >= this.end) this.timeUp();
     if (this.phase === 'lobby') { const b = this.P.length; this.P = this.P.filter(p => p.on || p.host || t - p.off < 20000); if (this.P.length !== b) this.push(); }
@@ -109,12 +121,14 @@ class Room {
     if (!GAMES.includes(game)) game = this.set.game; this.set.game = game;
     const ids = this.P.filter(p => p.on && !(TALK.includes(game) && p.bot)).map(p => p.id);
     if (ids.length < MINP) return this.sendHost({ t: 'say', k: TALK.includes(game) && this.P.some(p => p.bot) ? 'need3real' : 'need3' });
-    this.game = game; const S = this.set[game];
+    this.paused = 0; this.game = game; const S = this.set[game];
     this.g = { ids, r: 0, rounds: S.rounds, pts: {}, st: {} }; ids.forEach(i => { this.g.pts[i] = 0; this.g.st[i] = 0; });
     if (S.cat) this.g.cats = this.set.theme !== 'mela' ? [this.set.theme] : S.cat === 'all' ? topics(game) : [S.cat];
     if (game === 'beh') this.g.twin = S.twin;
     if (game === 'cha') { const o = shuf(ids); this.g.order = o; this.g.rounds = o.length * S.rounds; }
     if (game === 'chor') { this.g.cash = {}; this.g.bag = {}; ids.forEach(i => { this.g.cash[i] = 1000; this.g.bag[i] = []; }); this.g.lots = this.lots(S.rounds); this.g.tipOrder = this.tips(ids, S.rounds); }
+    if (game === 'hilo') { this.g.order = shuf(ids); this.g.turn = 0; }
+    if (game === 'kaun') { this.g.got = {}; ids.forEach(i => this.g.got[i] = {}); this.g.qs = this.asks(S.rounds, S.spicy); }
     if (game === 'gap') this.g.qs = this.draw('q', C.QS.map(q => q.id), S.rounds);
     this.go('intro', 14000);
   }
@@ -124,7 +138,7 @@ class Room {
     if (out.length < n) { this.used[kind] = this.used[kind].filter(x => !all.includes(x)); out = out.concat(shuf(all.filter(x => !out.includes(x))).slice(0, n - out.length)); }
     this.used[kind].push(...out); this.saveUsed(this.used); return out;
   }
-  toLobby() { this.g = null; this.game = null; this.phase = 'lobby'; this.key = 'lobby'; this.end = 0; this.dur = 0; this.jobs = []; this.P = this.P.filter(p => p.on || p.host); this.push(); }
+  toLobby() { this.paused = 0; this.g = null; this.game = null; this.phase = 'lobby'; this.key = 'lobby'; this.end = 0; this.dur = 0; this.jobs = []; this.P = this.P.filter(p => p.on || p.host); this.push(); }
   finish() {
     const g = this.g, rank = g.ids.slice().sort((a, b) => g.pts[b] - g.pts[a]), aw = [5, 3, 2]; g.award = {}; g.place = {};
     rank.forEach((id, i) => { const pl = rank.findIndex(x => g.pts[x] === g.pts[id]); g.place[id] = pl; g.award[id] = pl < 3 ? aw[pl] : 1; const p = this.p(id); if (p) { p.lad += g.award[id]; if (pl === 0) p.wins++; } });
@@ -135,10 +149,10 @@ class Room {
   bots() { for (const id of this.g.ids) { const p = this.p(id); if (p && p.bot) this.botPlan(id); } }
   allDone() { const l = this.live(); return l.length > 0 && l.every(i => this.done[i]); }
   mark(id) { this.done[id] = 1; if (this.allDone()) { if (this.end - this.now() > 700) { this.end = this.now() + 700; } } this.push(); }
-  check() { if (this.g && this.phase !== 'results' && this.waitAll && this.allDone() && this.end - this.now() > 700) this.end = this.now() + 700; }
-  get waitAll() { return ['intro', 'deal', 'talk', 'vote', 'write', 'pick', 'bid', 'spell'].includes(this.phase); }
+  check() { if (this.g && !this.paused && this.phase !== 'results' && this.waitAll && this.allDone() && this.end - this.now() > 700) this.end = this.now() + 700; }
+  get waitAll() { return ['intro', 'deal', 'talk', 'vote', 'write', 'pick', 'bid', 'spell', 'point'].includes(this.phase); }
   act(p, m) {
-    if (!this.g || !this.g.ids.includes(p.id)) return;
+    if (!this.g || this.paused || !this.g.ids.includes(p.id)) return;
     if (m.key !== this.key) return; // late tap from the previous screen
     if (this.phase === 'intro' && m.a === 'ok') return this.mark(p.id);
     this['a_' + this.game](p.id, m);
@@ -351,7 +365,75 @@ class Room {
     if (ph === 'results') Object.assign(o, this.v_res());
     return o;
   }
+
+  /* ================= HIGH LOW (0 to 100, whoever finds the number wins the round) ================= */
+  r_hilo() { const g = this.g; g.r++; g.num = rnd(101); g.lo = 0; g.hi = 100; g.calls = []; g.say = null; g.who = null; g.gain = {}; this.call_hilo(); }
+  call_hilo() { // skips anyone who has dropped off
+    const g = this.g; let n = 0; while (n++ < g.order.length && !(this.p(g.order[g.turn]) || {}).on) g.turn = (g.turn + 1) % g.order.length;
+    this.go('call', HILO.turn * 1000);
+  }
+  say_hilo(n, auto) { const g = this.g; g.say = { id: g.order[g.turn], n, auto: auto ? 1 : 0 }; this.go('held', HILO.hold * 1000); }
+  a_hilo(id, m) {
+    const g = this.g, ph = this.phase;
+    if (ph === 'call' && m.a === 'call' && id === g.order[g.turn] && Number.isInteger(m.n) && m.n >= g.lo && m.n <= g.hi) return this.say_hilo(m.n);
+    if (ph === 'hit' && m.a === 'ok' && id === this.hostId()) return this.timeUp();
+  }
+  t_hilo() {
+    const g = this.g, ph = this.phase, next = () => { g.turn = (g.turn + 1) % g.order.length; };
+    if (ph === 'call') { if ((this.p(g.order[g.turn]) || {}).on) return this.say_hilo(g.lo + rnd(g.hi - g.lo + 1), 1); next(); return this.call_hilo(); }
+    if (ph === 'held') {
+      const s = g.say; if (s.n === g.num) { g.who = s.id; g.gain[s.id] = 1; g.pts[s.id]++; return this.go('hit', HILO.hit * 1000); } // the winner opens the next round, which is the least likely seat to win
+      if (s.n < g.num) g.lo = s.n + 1; else g.hi = s.n - 1; g.calls.push({ ...s, up: s.n < g.num ? 1 : 0 }); next(); return this.call_hilo();
+    }
+    return g.r >= g.rounds ? this.finish() : this.r_hilo();
+  }
+  b_hilo(id) { const g = this.g; if (this.phase === 'call' && g.order[g.turn] === id) this.job(1800 + rnd(3200), () => this.say_hilo(g.lo + rnd(g.hi - g.lo + 1))); }
+  v_hilo() {
+    const g = this.g, ph = this.phase, o = { r: g.r, rounds: g.rounds, pts: g.pts, done: [], order: g.order };
+    if (ph === 'intro') { o.done = Object.keys(this.done); return o; }
+    if (ph === 'results') return Object.assign(o, this.v_res());
+    Object.assign(o, { lo: g.lo, hi: g.hi, calls: g.calls, turn: g.turn });
+    if (ph === 'held') o.say = g.say;
+    if (ph === 'hit') Object.assign(o, { say: g.say, num: g.num, who: g.who, gain: g.gain });
+    return o;
+  }
+
+  /* ================= SABSE ZYADA KAUN (who's most likely to) ================= */
+  asks(n, spicy) { // the spicy switch makes half the questions spicy
+    const ids = s => KQ.QS.filter(q => !!q.spicy === s).map(q => q.id), k = spicy ? Math.ceil(n / 2) : 0;
+    return shuf(this.draw('k', ids(false), n - k).concat(k ? this.draw('k', ids(true), k) : []));
+  }
+  r_kaun() { const g = this.g; g.r++; g.q = g.qs[g.r - 1]; g.votes = {}; g.gain = {}; g.top = []; this.go('point', KAUN.vote * 1000); }
+  a_kaun(id, m) {
+    const g = this.g, ph = this.phase;
+    if (ph === 'point' && m.a === 'vote' && g.ids.includes(m.id)) { g.votes[id] = m.id; return this.mark(id); } // you can change your mind until time is up
+    if (ph === 'shown' && m.a === 'ok' && id === this.hostId() && this.now() - this.entered > this.showMs) return this.timeUp();
+  }
+  t_kaun() {
+    const g = this.g;
+    if (this.phase === 'shown') { if (g.r < g.rounds) return this.r_kaun(); g.names = this.titles(); return this.finish(); }
+    const n = {}, tag = KQ.QS.find(q => q.id === g.q).t; Object.values(g.votes).forEach(v => { n[v] = (n[v] || 0) + 1; g.got[v][tag] = (g.got[v][tag] || 0) + 1; });
+    const mx = Math.max(0, ...Object.values(n)); g.top = mx > 1 ? Object.keys(n).filter(k => n[k] === mx) : []; // one vote each is not agreement
+    for (const i in g.votes) if (g.top.includes(g.votes[i])) { g.gain[i] = 1; g.pts[i]++; }
+    this.showMs = 900 + Object.keys(g.votes).length * KAUN.step * 1000 + 900; this.go('shown', this.showMs + KAUN.hold * 1000);
+  }
+  /** One award each. The most votes in a subject takes its award, everyone else gets a consolation one. */
+  titles() {
+    const g = this.g, o = {}, used = {}, all = [], ex = shuf(KQ.EXTRA.map((_, i) => i)), cl = shuf(KQ.CLEAN.map((_, i) => i));
+    shuf(g.ids).forEach(id => { for (const t in g.got[id]) all.push({ id, t, n: g.got[id][t] }); }); all.sort((a, b) => b.n - a.n);
+    all.forEach(x => { if (!o[x.id] && !used[x.t]) { used[x.t] = 1; o[x.id] = ['t', x.t, x.n]; } });
+    g.ids.forEach(id => { if (o[id]) return; const any = Object.keys(g.got[id]).length, l = any ? ex : cl; o[id] = [any ? 'e' : 'c', l.push(l.shift()) && l[l.length - 1]]; });
+    return o;
+  }
+  v_kaun(pid) {
+    const g = this.g, ph = this.phase, o = { r: g.r, rounds: g.rounds, pts: g.pts, done: Object.keys(this.done) };
+    if (ph === 'intro') return o;
+    if (ph === 'results') return Object.assign(o, this.v_res(), { names: g.names });
+    o.q = g.q; if (ph === 'point') o.mine = g.votes[pid] || null;
+    if (ph === 'shown') Object.assign(o, { votes: g.votes, top: g.top, gain: g.gain, showMs: this.showMs, step: KAUN.step * 1000 });
+    return o;
+  }
 }
-root.MelaEngine = { Room, PROTO, MAXP, MINP, ROUNDS, THEMES, LIVES, topics, rnd, shuf, pick, norm };
+root.MelaEngine = { Room, KAUN, HILO, PROTO, MAXP, MINP, ROUNDS, THEMES, LIVES, topics, rnd, shuf, pick, norm };
 if (typeof module !== 'undefined') module.exports = root.MelaEngine;
 })(typeof window !== 'undefined' ? window : globalThis);

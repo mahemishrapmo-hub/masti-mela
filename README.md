@@ -6,6 +6,8 @@ Everything needed to change the game and build a new APK.
 - `web/info.js` holds the one-line explanation of every word, in English and Hinglish.
 - `web/themes.js` holds the show themes and the extra charades lists.
 - `web/strings.js` holds every line on screen in English and Hinglish.
+- High Low, the 0 to 100 guessing game, is `hilo` in the code. Its timings are in `HILO` in `web/engine.js`.
+- `web/kaun.js` holds the questions and awards for Sabse Zyada Kaun (`kaun` in the code). Its timings are in `KAUN` in `web/engine.js`.
 - `web/engine.js` holds the rules, timers and scoring. It runs only on the host phone.
 - `web/ui.js`, `style.css`, `scene.js`, `avatar.js` and `art.js` are the screens, backgrounds, characters and item art.
 - `audio/make.py` generates all the music and sound effects.
