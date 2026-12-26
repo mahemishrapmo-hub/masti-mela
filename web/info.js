@@ -2,6 +2,170 @@
 (function (root) {
 'use strict';
 const TXT = `
+Misal pav|Fiery sprout curry topped with farsan, eaten with pav.|Teekhi usal par farsan, saath mein pav.
+Keema pav|Spiced mince eaten with soft buttered pav.|Masaledar keema, makkhan wale pav ke saath.
+Aloo chaat|Fried potato cubes tossed in lemon and masala.|Tale hue aloo, nimbu aur masale ke saath.
+Fruit chaat|Chopped fruit with a shake of chaat masala.|Kata hua phal, upar chaat masala.
+Ganne ka ras|Fresh sugarcane juice pressed in front of you.|Saamne nikla taaza ganne ka juice.
+Nimbu pani|Lemon water, sweet or salty, that fixes any summer.|Meetha ya namkeen nimbu wala paani, garmi ka ilaaj.
+Bread pakora|Battered fried bread, often with potato inside.|Besan mein tali bread, andar aksar aloo.
+Mirchi vada|Big green chilli stuffed with potato and fried.|Badi hari mirch mein aloo bhar ke tala hua.
+Bhindi masala|Okra fried with onions and spices.|Pyaaz aur masale mein bhuni bhindi.
+Karela|Bitter gourd. Mothers love it, children do not.|Kadwa hota hai. Mummy ko pasand, bachchon ko nahi.
+Chole|Chickpeas cooked in a dark spicy gravy.|Masaledar gravy mein pake kabuli chane.
+Lobia|Black eyed beans in a simple home curry.|Safed daane wali phali ki ghar jaisi sabzi.
+Curd rice|Rice mixed with yoghurt and a little tadka.|Dahi mila chawal, upar halka tadka.
+Lemon rice|Rice with lemon, turmeric and peanuts.|Nimbu, haldi aur moongphali wala chawal.
+Appam|Soft lacy rice pancake from Kerala.|Kerala ka naram, jaalidaar chawal ka pancake.
+Puttu|Steamed cylinders of rice flour and coconut.|Chawal ke aate aur nariyal ka bhaap wala roll.
+Rabdi|Milk boiled down until thick, sweet and creamy.|Doodh ko gaadha karke bani malaidaar mithai.
+Phirni|Ground rice pudding set in little clay bowls.|Pise chawal ki kheer, mitti ki katori mein.
+Balushahi|Flaky fried round soaked in sugar, like a desi doughnut.|Khasta, chaashni wali gol mithai, desi doughnut.
+Gujiya|Sweet fried half moon stuffed with khoya, made for Holi.|Khoya bhari aadhe chaand jaisi mithai, Holi wali.
+Modak|Sweet coconut dumpling, Ganpati's favourite.|Nariyal bhara meetha modak, Ganpati ka favourite.
+Puran poli|Flat bread stuffed with sweet dal and jaggery.|Meethi dal aur gud bhari roti.
+Kalakand|Grainy milk cake cut into soft squares.|Daanedaar doodh ki mithai, chaukor tukdon mein.
+Milk cake|Brown, grainy sweet made by slowly cooking milk.|Doodh ko dheere pakaake bani bhoori mithai.
+Aamir Khan|Perfectionist star of Lagaan, Dangal and 3 Idiots.|Lagaan, Dangal aur 3 Idiots wale perfectionist.
+Saif Ali Khan|The nawab of Pataudi who played Langda Tyagi.|Pataudi ke nawab, Langda Tyagi ka role kiya.
+Sridevi|Star of Chandni, Mr India and English Vinglish.|Chandni, Mr India aur English Vinglish ki star.
+Rekha|Star of Umrao Jaan, famous for her gold silk sarees.|Umrao Jaan ki star, sunehri saree ke liye mashhoor.
+Vidya Balan|Star of The Dirty Picture and Kahaani.|The Dirty Picture aur Kahaani ki star.
+Kajol|Simran from DDLJ, with the famous big laugh.|DDLJ ki Simran, khul ke hansne wali.
+Rajkummar Rao|Actor from Newton and Stree who fits any role.|Newton aur Stree ke actor, har role mein fit.
+Ayushmann Khurrana|Vicky Donor star who picks unusual stories.|Vicky Donor wale, hatke kahaaniyan chunte hain.
+Andaz Apna Apna|Two lazy dreamers chase one rich heiress. Pure comedy.|Do nikamme ek ameer ladki ke peeche. Full comedy.
+Chupke Chupke|A professor pretends to be a driver to fool the family.|Professor driver ban ke family ko ullu banata hai.
+Border|War film about the battle of Longewala.|Longewala ki ladaai par bani war film.
+Uri|Film about the 2016 surgical strike. How's the josh?|2016 ki surgical strike par film. How's the josh?
+Swades|A NASA engineer comes home and lights up a village.|NASA ka engineer gaon laut ke bijli laata hai.
+Rang De Basanti|Carefree college friends turn into rebels.|Masti karne wale college ke dost baaghi ban jaate hain.
+Gangs of Wasseypur|Families fight a long, bloody feud in coal country.|Koyle ke ilaake mein khaandaani dushmani.
+Omkara|Othello in the badlands of Uttar Pradesh.|UP ke gundon ke beech Othello ki kahaani.
+Shubman Gill|Stylish young batter from Punjab.|Punjab ka stylish young batter.
+Yashasvi Jaiswal|Fearless left handed opener from Mumbai cricket.|Mumbai cricket ka nidar left handed opener.
+Zaheer Khan|Left arm fast bowler who starred in the 2011 World Cup.|Left arm fast bowler, 2011 World Cup ka star.
+Javagal Srinath|India's fast bowling leader of the 1990s.|1990s mein India ka sabse tez bowler.
+Sourav Ganguly|Dada, the captain who waved his shirt at Lord's.|Dada, jisne Lord's mein shirt ghumayi.
+VVS Laxman|Very Very Special batter who made 281 in Kolkata.|Very Very Special, Kolkata mein 281 banaye.
+Mithali Raj|Long time captain and run machine of the women's team.|Women's team ki purani captain aur run machine.
+Jhulan Goswami|Fast bowler nicknamed the Chakdaha Express.|Fast bowler, naam pada Chakdaha Express.
+Chhath Puja|People stand in water and pray to the rising and setting sun.|Paani mein khade hokar sooraj ki puja.
+Mahashivratri|A night long prayer to Lord Shiva.|Raat bhar Shiv ji ki puja.
+Gudi Padwa|Marathi new year, with a decorated pole outside the house.|Marathi naya saal, ghar ke bahar gudi lagti hai.
+Ugadi|New year in Karnataka, Andhra and Telangana.|Karnataka, Andhra aur Telangana ka naya saal.
+Christmas|Cake, carols and a star outside the house on 25 December.|25 December ko cake, carol aur ghar pe star.
+New Year's Eve|Everyone counts down, then promises to join a gym.|Countdown karo, phir gym jaane ka vaada.
+Republic Day|26 January, with the big parade in Delhi.|26 January, Delhi mein badi parade.
+Independence Day|15 August, with flags, kites and a speech at the Red Fort.|15 August, jhanda, patang aur Red Fort ka bhaashan.
+Bhopal|The city of lakes, capital of Madhya Pradesh.|Jheelon ka shehar, Madhya Pradesh ki rajdhani.
+Indore|Spotless city that lives for poha and jalebi.|Saaf shehar, poha jalebi ka deewana.
+Darjeeling|Hill town with famous tea and a toy train.|Pahaadi shehar, chai aur toy train wala.
+Gangtok|Clean hill capital of Sikkim.|Sikkim ki saaf suthri pahaadi rajdhani.
+Rishikesh|Yoga, river rafting and a bridge over the Ganga.|Yoga, rafting aur Ganga par jhoola.
+Haridwar|Holy city where the Ganga aarti lights up the evening.|Jahan shaam ko Ganga aarti hoti hai.
+Patna|Capital of Bihar on the banks of the Ganga.|Ganga kinaare Bihar ki rajdhani.
+Ranchi|Capital of Jharkhand and the home of Dhoni.|Jharkhand ki rajdhani, Dhoni ka shehar.
+Sun Temple Konark|Stone temple in Odisha shaped like a giant chariot.|Odisha ka mandir, bade rath jaisa.
+Khajuraho|Old temples in Madhya Pradesh covered in carvings.|Madhya Pradesh ke nakkashi wale purane mandir.
+Victoria Memorial|White marble museum in the middle of Kolkata.|Kolkata mein safed marble ka museum.
+Mysore Palace|Palace that glows with thousands of bulbs at night.|Raat ko hazaaron bulb se chamakta mahal.
+Pangong Lake|Blue Ladakh lake made famous by 3 Idiots.|Ladakh ki neeli jheel, 3 Idiots wali.
+Chilika Lake|Huge salty lagoon in Odisha full of birds.|Odisha ki badi khaari jheel, panchhiyon se bhari.
+Jim Corbett|Tiger park in the hills of Uttarakhand.|Uttarakhand ka tiger park.
+Kaziranga|Assam park famous for one horned rhinos.|Assam ka park, ek seeng wale gainde ke liye mashhoor.
+Asian Paints|Paint company with the cheeky boy Gattu.|Paint company, Gattu wali.
+Pidilite|The company behind Fevicol.|Fevicol banane wali company.
+Britannia|Makers of Good Day biscuits.|Good Day biscuit banane wale.
+Sunfeast|ITC's biscuit brand, home of Dark Fantasy.|ITC ka biscuit brand, Dark Fantasy wala.
+Royal Enfield|Heavy motorbikes with the dug dug sound.|Dug dug awaaz wali bhaari bike.
+Bajaj|Maker of the old Chetak scooter and the Pulsar.|Purane Chetak aur Pulsar wali company.
+Flipkart|Shopping app famous for Big Billion Days.|Big Billion Days wala shopping app.
+Meesho|Shopping app loved for very cheap finds.|Sasti cheezon ke liye mashhoor app.
+Ceiling fan|Every Indian home argues about its speed.|Har ghar mein iski speed pe jhagda hota hai.
+Cooler|Big box of wet grass and wind. Loud but loved.|Geeli ghaas aur hawa ka dabba. Shor bahut.
+Remote with plastic cover|A TV remote still wearing its wrapper.|TV ka remote, abhi bhi panni mein.
+Sofa cover|Keeps the good sofa hidden from everyone.|Achha sofa sabse chhupa ke rakhta hai.
+Gas cylinder|Red cylinder that always runs out mid cooking.|Laal cylinder, hamesha beech mein khatam.
+Inverter|The hero of every power cut.|Bijli jaate hi yeh hero.
+Godrej almirah|Steel cupboard that guards the family gold.|Steel ki almirah, ghar ka sona yahin hai.
+Sandook|Old tin trunk full of blankets and memories.|Purana trunk, kambal aur yaadon se bhara.
+Bandhani|Tie and dye cloth with tiny dots.|Chhote dots wala tie and dye kapda.
+Phulkari|Bright flower embroidery from Punjab.|Punjab ki rangeen phoolon wali kadhai.
+Nehru jacket|Sleeveless jacket with a closed collar.|Band collar wali bina baazu ki jacket.
+Bandhgala|Smart closed neck jacket for weddings.|Shaadi wali band gale ki jacket.
+Banarasi saree|Heavy silk saree with gold work from Varanasi.|Varanasi ki sone ke kaam wali silk saree.
+Kanjivaram saree|Rich temple border silk saree from Tamil Nadu.|Tamil Nadu ki mandir border wali silk saree.
+Monkey cap|Woollen cap that covers all but your face.|Oon ki topi, sirf chehra dikhta hai.
+Muffler|Woollen scarf wound twice round the neck.|Gale mein do baar lipta oon ka kapda.
+IndiGo|Blue airline that loves to be on time.|Neeli airline, time pe udne wali.
+Air India|India's oldest airline, with the Maharaja.|India ki sabse purani airline, Maharaja wali.
+Tractor|Farm hero that also does wedding duty.|Khet ka hero, shaadi mein bhi kaam aata hai.
+JCB|Yellow digger that always draws a crowd.|Peela digger, dekhne bheed lag jaati hai.
+Scorpio|Big Mahindra car loved by netas.|Mahindra ki badi gaadi, netaon ki pasand.
+Innova|The car every family trip is booked in.|Har family trip ki gaadi.
+Toy train|Tiny train that climbs slowly into the hills.|Chhoti train jo dheere pahaad chadhti hai.
+Kolkata tram|Slow electric tram on city rails.|Sadak ki patri par dheemi electric tram.
+Snow leopard|Shy spotted cat of the high Himalayas.|Himalaya ki sharmili, dhabbe wali billi.
+Red panda|Fluffy red climber from the eastern Himalayas.|Purvi Himalaya ka laal, jhabra jaanwar.
+Sloth bear|Shaggy bear that loves termites and honey.|Jhabra bhaalu, deemak aur shehad ka shaukeen.
+Wild boar|Tough forest pig with tusks.|Jungle ka suar, daant bahar.
+Gharial|Thin nosed crocodile found in the Chambal.|Patli naak wala magarmachh, Chambal mein milta hai.
+Crocodile|Lies still like a log, until it does not.|Lakdi jaisa pada rehta hai, phir achaanak jhapatta hai.
+Goat|Eats anything, including your homework.|Kuch bhi kha leti hai, homework bhi.
+Donkey|Carries the load and gets the blame.|Bojh bhi uthata hai, gaali bhi khaata hai.
+Chhupan chhupai|Hide and seek, with one cheat behind the door.|Ek dhoondhta hai, baaki chhupte hain.
+Pakdam pakdai|Run, or you are the catcher.|Bhaago, warna daam aapka.
+Stapu|Hop on one foot through chalk boxes.|Ek pair pe chalk ke khaane paar karo.
+Rassi kood|Skipping rope, counted out loud.|Rassi kood ke ginti karna.
+Raja mantri chor sipahi|Four chits, one thief, and someone who must guess.|Chaar parchi, ek chor, ek ko pakadna hai.
+Name place animal thing|Pick a letter and fill four columns fast.|Ek letter, chaar column, jaldi bharo.
+Badminton|Shuttlecock over a net, or over the neighbour's gate.|Net ke upar shuttle, ya padosi ke gate ke upar.
+Table tennis|Tiny ball, small bat, very fast hands.|Chhoti ball, chhota bat, tez haath.
+Kanyadaan|Parents give away the bride in a holy ritual.|Maa baap beti ka haath saunpte hain.
+Saat phere|Seven rounds of the fire, seven promises.|Aag ke saat chakkar, saat vaade.
+Wedding card|Fancy invitation that comes with mithai.|Mithai ke saath aane wala shaadi ka card.
+Shagun envelope|Money envelope with one extra rupee.|Paise ka lifafa, ek rupaya extra.
+Photographer|Makes you smile until your face hurts.|Muskurate muskurate gaal dukha deta hai.
+Drone camera|Flies over the baraat and scares the horse.|Baraat ke upar udta hai, ghodi ko darata hai.
+Rishta aunty|She has a match for everyone.|Sabke liye rishta hai inke paas.
+Mausi ji|Mum's sister who runs half the wedding.|Mummy ki behen, aadhi shaadi yahi chalati hain.
+Mridangam|Two sided drum of Carnatic music.|Carnatic sangeet ka do tarfa dhol.
+Ghatam|A clay pot played as a drum.|Mitti ka matka jo baaje jaisa bajta hai.
+Ektara|One string instrument carried by wandering singers.|Ek taar ka saaz, ghoomne wale gaayak ka.
+Sarangi|Bowed instrument that sounds like a crying voice.|Gaz se bajne wala saaz, rone jaisi awaaz.
+Odissi|Graceful temple dance from Odisha.|Odisha ka mandir wala naach.
+Kathakali|Kerala dance drama with huge painted faces.|Kerala ka naatak naach, bade rangeen chehre.
+Shreya Ghoshal|Sweet voiced singer who started with Devdas.|Meethi awaaz, Devdas se shuruaat.
+Sunidhi Chauhan|Power voice behind Sheila Ki Jawani.|Sheila Ki Jawani wali dumdaar awaaz.
+Principal's office|The longest walk in any school.|School ka sabse lamba raasta.
+Staff room|Where teachers hide and drink chai.|Jahan teacher chai peete hain.
+School bus|Loud yellow bus with a fight for the window seat.|Peeli bus, window seat ke liye jhagda.
+Cycle stand|Where your cycle falls on forty others.|Jahan ek cycle girti hai toh chaalees girti hain.
+Science lab|Smells strange and something is always broken.|Ajeeb si smell, kuch na kuch toota hua.
+Computer lab|Shoes off, AC on, Paint open.|Joote bahar, AC chaalu, Paint khula.
+Summer holidays|Two months of mangoes and unfinished homework.|Do mahine aam aur adhoora homework.
+Rainy day holiday|The best phone call a child can get.|Bachche ke liye duniya ki sabse achhi khabar.
+Devdas|A heartbroken man, two women and too much sharaab.|Toota dil, do auratein aur bahut saari sharaab.
+Padmaavat|A queen, a sultan and very heavy jewellery.|Ek rani, ek sultan aur bahut bhaari gehne.
+Bajirao Mastani|A Maratha warrior falls for a second love.|Maratha yoddha ko dobara pyaar ho jaata hai.
+Don|Catching him is not just hard, it is impossible.|Isko pakadna mushkil hi nahi, naamumkin hai.
+Dhoom|Thieves on fast motorbikes and one tired cop.|Tez bike wale chor aur ek thaka hua police wala.
+Ghajini|A man with short memory writes on his own body.|Yaaddasht kho chuka aadmi badan pe likhta hai.
+Robot|A scientist builds a robot who falls in love.|Scientist ka robot pyaar mein pad jaata hai.
+Kantara|A coastal village, a forest and a fierce spirit dance.|Tatt ka gaon, jungle aur daiva ka naach.
+Kahaani|A pregnant woman searches Kolkata for her husband.|Garbhvati aurat Kolkata mein pati ko dhoondhti hai.
+English Vinglish|A mother secretly learns English in New York.|Maa New York mein chupke se English seekhti hai.
+Vicky Donor|A Delhi boy with a very unusual job.|Dilli ka ladka, kaam thoda hatke.
+Badhaai Ho|Grown up sons learn that mum is expecting.|Bade bete ko pata chalta hai mummy pregnant hain.
+Lage Raho Munna Bhai|A gangster starts seeing Gandhiji and turns gentle.|Gunde ko Gandhiji dikhne lagte hain.
+12th Fail|A village boy keeps failing until he wears the uniform.|Gaon ka ladka haarta hai, phir vardi pehenta hai.
+Laapataa Ladies|Two brides get swapped on a train.|Train mein do dulhanein badal jaati hain.
+Animal|A son loves his father far too violently.|Beta baap se kuch zyada hi khoonkhaar pyaar karta hai.
+Karan Arjun|Two brothers are reborn because mother said so.|Mere Karan Arjun aayenge. Aur aa gaye.
+Coolie No 1|A porter pretends to be a rich man.|Coolie ameer aadmi ban ke shaadi karta hai.
+Raja Hindustani|A taxi driver marries a rich girl.|Taxi driver aur ameer ladki ki shaadi.
+Bobby|A teenage love story that both fathers hate.|Kam umar ka pyaar, dono baap khilaaf.
 Pani puri|Crisp hollow puris filled with spicy mint water, eaten in one bite.|Kurkuri puri mein teekha pudina paani, ek hi baar mein munh mein.
 Dahi puri|Crisp puris filled with potato, chutney and sweet yoghurt.|Puri mein aloo, chutney aur meetha dahi.
 Vada pav|Spicy potato fritter in a soft bun. Mumbai's own burger.|Pav ke andar teekha batata vada. Mumbai ka burger.

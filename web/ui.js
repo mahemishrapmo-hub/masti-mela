@@ -1,7 +1,7 @@
 /* Screens. */
 (function () {
 'use strict';
-const A = MelaAvatar, R = MelaArt, S = MelaScene, T = MelaT, t = T.t, AU = MelaAudio, N = MelaNet, C = window.MELA_CONTENT, I = window.MELA_INFO, E = MelaEngine, VER = '1.5', KQ = window.MELA_KAUN, J = window.MelaNative || null;
+const A = MelaAvatar, R = MelaArt, S = MelaScene, T = MelaT, t = T.t, AU = MelaAudio, N = MelaNet, C = window.MELA_CONTENT, I = window.MELA_INFO, E = MelaEngine, VER = '1.6', KQ = window.MELA_KAUN, J = window.MelaNative || null;
 const $ = (q, r) => (r || document).querySelector(q), $$ = (q, r) => [...(r || document).querySelectorAll(q)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app'), inr = n => Number(n || 0).toLocaleString('en-IN'), buzz = (...p) => { if (J && me.sfx) try { J.vibrate(JSON.stringify(p)); } catch (e) { } };

@@ -103,6 +103,46 @@ shaukeen|mention their cousin in America every ten minutes|har das minute mein A
 shaukeen|stand next to someone else's car for a photo|kisi aur ki gaadi ke saath photo khichwane ka
 shaukeen|say "I know the owner" at every restaurant|har restaurant mein "owner apna dost hai" bolne ka
 shaukeen|make a big wedding entry on a crane|shaadi mein crane se entry maarne ka
+kanjoos|keep plastic bags inside a bigger plastic bag|thaili ke andar thaili jama karne ka
+kanjoos|switch off the fan while someone is still sitting there|kisi ke baithe hote hue bhi pankha band karne ka
+kanjoos|check the bill three times over one papad|ek papad ke liye bill teen baar check karne ka
+kanjoos|water down the hand wash until it is just water|handwash mein paani milaate milaate sirf paani kar dene ka
+bhukkad|open the fridge every ten minutes hoping for something new|har das minute mein fridge khol ke kuch naya dhoondhne ka
+bhukkad|judge a whole wedding by the ice cream counter|poori shaadi ko ice cream counter se judge karne ka
+bhukkad|eat the last slice and put the empty box back|aakhri piece kha ke khaali dabba wapas rakh dene ka
+bhukkad|steal a fry after saying "I'm not hungry"|"mujhe bhookh nahi" bol ke doosre ke fries khaane ka
+late|set nine alarms and sleep through all of them|nau alarm laga ke bhi sote rehne ka
+late|start packing after the cab has arrived|cab aane ke baad packing shuru karne ka
+late|join a call just as everyone says bye|sabke bye bolte hi call join karne ka
+nautanki|say "do whatever you want" and mean the exact opposite|"jo karna hai karo" bol ke ulta matlab rakhne ka
+nautanki|limp only when somebody is looking|sirf kisi ke dekhne pe langda ke chalne ka
+nautanki|write a will after one bad pani puri|ek kharaab pani puri ke baad vasiyat likhne ka
+gossip|hear a whisper from three rooms away|teen kamre door se phusphusahat sun lene ka
+gossip|zoom in on a wedding photo to check who was not invited|shaadi ki photo zoom karke dekhne ka ki kisko nahi bulaya
+gossip|open the door slowly to see the neighbour's parcel|padosi ka parcel dekhne ke liye dheere se darwaza kholne ka
+jugaad|iron a shirt with a hot steel pan|garam bartan se shirt press karne ka
+jugaad|use a hanger as a TV antenna|hanger ko TV ka antenna banane ka
+jugaad|wedge a folded newspaper under every shaky table|har hilti table ke neeche akhbaar lagane ka
+jugaad|carry a full sized fridge on a cycle|cycle pe poora fridge le jaane ka
+aalsi|call someone from the next room to bring water|bagal wale kamre se paani ke liye phone karne ka
+aalsi|order food from the shop downstairs|neeche wali dukaan se bhi online order karne ka
+aalsi|sleep through an earthquake|bhookamp mein bhi sote rehne ka
+filmy|look out of a rainy car window like it is a sad song|baarish mein car ki khidki se sad song wala look dene ka
+filmy|pause for a dramatic turn before leaving a room|kamre se nikalne se pehle palat ke dekhne ka
+filmy|say "picture abhi baaki hai" in an office meeting|office meeting mein "picture abhi baaki hai" bolne ka
+phone|take a call on speaker in a quiet train|shaant train mein speaker pe baat karne ka
+phone|make a family group called "Only Family 2"|"Only Family 2" naam ka group banane ka
+phone|type for ten minutes and then send "ok"|das minute type karke sirf "ok" bhejne ka
+gussa|have a full argument with Google Maps|Google Maps se jhagda karne ka
+gussa|leave the family group and come back by dinner|family group chhod ke dinner tak wapas aane ka
+gussa|slam a door, then open it to slam it better|darwaza patakne ke baad dobara khol ke aur zor se patakne ka
+gadbad|wave back at someone who was waving at someone else|kisi aur ko kiya hua hi apna samajh ke haath hilane ka
+gadbad|push a door that says pull|"pull" likhe darwaze ko dhakka dene ka
+gadbad|send the shopping list to their boss|sabzi ki list boss ko bhej dene ka
+gadbad|sit on the birthday cake|birthday cake ke upar baith jaane ka
+shaukeen|take a business class selfie and sit in economy|economy mein baith ke business class wali selfie lene ka
+shaukeen|own more perfume than clothes|kapdon se zyada perfume rakhne ka
+shaukeen|pronounce croissant differently every time|croissant ko har baar alag tareeke se bolne ka
 `);
 const SPICY = read(`
 aashiq|text an ex at 2 am|raat do baje ex ko message karne ka
@@ -155,6 +195,26 @@ nautanki|fake a breakup for attention|attention ke liye jhootha breakup karne ka
 nautanki|make a sad reel after every fight|har jhagde ke baad sad reel banane ka
 nautanki|threaten to join an ashram after a breakup|breakup ke baad ashram jaane ki dhamki dene ka
 gossip|find out who you dated before you tell them|aapke batane se pehle aapki dating history pata karne ka
+aashiq|say "we're just friends" and blush|"hum sirf dost hain" bol ke sharma jaane ka
+aashiq|learn a whole new language for a crush|crush ke liye poori nayi bhaasha seekhne ka
+aashiq|send a heart to the family group by mistake|galti se family group mein dil wala message bhejne ka
+aashiq|go on a date and bring a cousin along|date pe cousin ko saath le jaane ka
+aashiq|check when their ex was last online|ex ka last seen check karne ka
+sharabi|become everybody's best friend after one beer|ek beer ke baad sabka best friend ban jaane ka
+sharabi|order butter chicken at 3 am and sleep before it comes|raat teen baje butter chicken mangwa ke so jaane ka
+sharabi|give a wedding speech that has to be stopped|shaadi mein aisa bhaashan dene ka ki mic chheenna pade
+sharabi|make promises at night and deny them by breakfast|raat ko vaade karke subah mukar jaane ka
+raaz|have a password too embarrassing to say out loud|aisa password rakhne ka jo kisi ko bata na sakein
+raaz|turn the phone face down the moment it buzzes|phone bajte hi ulta rakh dene ka
+raaz|have a nickname they will never explain|aise nickname ka jiska matlab kabhi na batayein
+raaz|say "I'll tell you when the kids are asleep"|"bachche so jaayein phir bataunga" bolne ka
+besharam|dance on a table at their own engagement|apni hi sagai mein table pe naachne ka
+besharam|wink at the pandit during the pheras|pheron ke beech pandit ji ko aankh maarne ka
+besharam|wear something at the beach that ends up in the family group|beach pe aisa pehenne ka ki photo family group mein aa jaye
+besharam|ask a couple when the good news is coming|couple se "good news kab?" poochne ka
+besharam|burp loudly on a first date and take a bow|pehli date pe zor se dakaar leke jhuk ke salaam karne ka
+nautanki|change their profile picture to black after a small fight|chhote se jhagde ke baad DP kaali karne ka
+gossip|know who is secretly dating at any wedding|shaadi mein kaun kisko chupke se date kar raha hai, yeh jaanne ka
 `);
 /* award name, then what it is for in English and Hinglish */
 const TITLES = {

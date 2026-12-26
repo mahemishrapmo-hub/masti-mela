@@ -160,7 +160,7 @@ for (const k in TH) {
   C.WORDS[k] = { en: TH[k][0], hi: TH[k][0], pairs, theme: 1, cheeky: k === 'shameless' ? 1 : 0 };
 }
 /* charades only */
-C.WORDS.films2 = { en: 'More films', hi: 'Aur filmein', only: 'cha', pairs: [], words: ['Dilwale Dulhania Le Jayenge', 'Krrish', 'Koi Mil Gaya', 'PK', 'Queen', 'Barfi!', 'Singham', 'Jab We Met', 'Om Shanti Om', 'Drishyam', 'Andhadhun', 'Bajrangi Bhaijaan', 'Gully Boy', 'Pathaan', 'Jawan', 'Mr India', 'Chandni Chowk To China', 'Tumbbad', 'Piku', 'Dabangg'] };
+C.WORDS.films2 = { en: 'More films', hi: 'Aur filmein', only: 'cha', pairs: [], words: ['Dilwale Dulhania Le Jayenge', 'Krrish', 'Koi Mil Gaya', 'PK', 'Queen', 'Barfi!', 'Singham', 'Jab We Met', 'Om Shanti Om', 'Drishyam', 'Andhadhun', 'Bajrangi Bhaijaan', 'Gully Boy', 'Pathaan', 'Jawan', 'Mr India', 'Chandni Chowk To China', 'Tumbbad', 'Piku', 'Dabangg', 'Devdas', 'Padmaavat', 'Bajirao Mastani', 'Don', 'Dhoom', 'Ghajini', 'Robot', 'Kantara', 'Kahaani', 'English Vinglish', 'Vicky Donor', 'Badhaai Ho', 'Lage Raho Munna Bhai', '12th Fail', 'Laapataa Ladies', 'Animal', 'Karan Arjun', 'Coolie No 1', 'Raja Hindustani', 'Bobby'] };
 C.HI = {};
 C.WORDS.acts = { en: 'Funny situations', hi: 'Ajeeb situations', only: 'cha', pairs: [], words: `
 Bargaining with the sabziwala|Sabziwale se mol bhaav karna
@@ -192,6 +192,36 @@ Flying a kite and falling over|Patang udaate hue girna
 Eating a very hot samosa|Bahut garam samosa khana
 Dentist and a scared patient|Dentist aur dara hua mareez
 Umpire giving a wrong out|Umpire ka galat out dena
-Doing yoga with Baba on TV|TV wale baba ke saath yoga`.trim().split('\n').map(l => { const p = l.split('|'); C.HI[p[0]] = p[1]; return p[0]; }) };
+Doing yoga with Baba on TV|TV wale baba ke saath yoga
+Pretending the call is on mute|Call pe mute hone ka natak karna
+Squeezing into old jeans|Purani jeans mein ghusna
+Papa parking the car with everyone giving directions|Papa ki parking aur sabki salaah
+Trying to open an achaar jar|Achaar ka dhakkan kholna
+Fighting for the window seat|Window seat ke liye ladna
+A lizard falling on you|Upar chhipkali girna
+Bathing with cold water in January|January mein thande paani se nahaana
+Eating with chopsticks for the first time|Pehli baar chopsticks se khaana
+A wedding horse that will not move|Ghodi jo hilne ka naam na le
+Trying to swat a fly with a newspaper|Akhbaar se makkhi maarna
+Dancing with a full plate in your hand|Bhari plate haath mein leke naachna
+Hiding sweets from the ants|Cheentiyon se mithai bachana
+Sleeping on a moving bus|Chalti bus mein sona
+Waking up late for an exam|Exam ke din der se uthna
+Holding an umbrella that flips inside out|Chhaata hawa mein ulta ho jaana
+Teaching Dadi to use a smartphone|Dadi ko smartphone sikhana
+Getting a haircut you hate|Kharaab haircut ho jaana
+Crossing a busy Indian road|Bheed wali sadak paar karna
+Stepping on cow dung in new shoes|Naye joote se gobar pe pair padna
+Carrying ten shopping bags in one go|Ek hi baar mein das thaili uthana
+Chasing a train with a suitcase|Suitcase leke train ke peeche bhaagna
+Pulling a kurta over a big hairstyle|Hairstyle bachaate hue kurta pehenna
+Getting stuck in a lift|Lift mein phans jaana
+A goat eating your garland|Bakri ka aapki maala kha jaana
+Lighting a rocket and running away|Rocket jala ke bhaagna
+Finding a hair in the biryani|Biryani mein baal nikalna
+Pretending to like a birthday gift|Gift pasand aane ka natak karna
+Trying to catch the last gulab jamun in the syrup|Chaashni mein aakhri gulab jamun pakadna
+Walking on hot sand without chappals|Garam ret pe nange pair chalna
+Washing Holi colour off your face|Chehre se Holi ka rang chhudana`.trim().split('\n').map(l => { const p = l.split('|'); C.HI[p[0]] = p[1]; return p[0]; }) };
 if (typeof module !== 'undefined') module.exports = C;
 })(typeof window !== 'undefined' ? window : globalThis);

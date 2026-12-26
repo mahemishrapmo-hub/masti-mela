@@ -11,7 +11,7 @@ const plain = w => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCas
 const LIVES = 7;
 const HILO = { turn: 15, hold: 1.8, hit: 12 }; // seconds, the test tool can change them on the host
 const KAUN = { vote: 20, step: .6, hold: 10 }; // seconds to vote, between faces in the reveal, and to argue afterwards
-const PROTO = 5, MAXP = 8, MINP = 3;
+const PROTO = 6, MAXP = 8, MINP = 3;
 const cr = (typeof crypto !== 'undefined' && crypto.getRandomValues) ? crypto : null;
 function rnd(n) { // unbiased integer in [0,n)
   if (n <= 1) return 0;
